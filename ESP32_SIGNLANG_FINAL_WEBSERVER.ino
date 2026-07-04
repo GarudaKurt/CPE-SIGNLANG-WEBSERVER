@@ -1,10 +1,10 @@
 #include <WiFi.h>
 #include <WebServer.h>
 #include <HTTPClient.h>
-
+// Web server
 // ─── WiFi Credentials ────────────────────────────────────────────────────────
-const char* ssid     = "KurtTyler";
-const char* password = "Pandemaca0";
+const char* ssid     = "GlobeAtHome_E5003";
+const char* password = "CB6069C3";
 
 
 // ─── Globals ─────────────────────────────────────────────────────────────────
@@ -150,9 +150,8 @@ const char HTML_PAGE[] PROGMEM = R"rawliteral(
 
 <script>
   const phrases = [
-    "Mabuti", "Ayos lang", "Oo",
-    "Ang pangalan ko ay si", "San ka nakatira?", "Kamusta ka?",
-    "Salamat", "Siya ay si", "Kamusta ka"
+    "Kamusta!", "Hindi", "Ang pangalan ko ay si", "San ka nakatira?", "Siya ay si", "Kamusta ka?",
+    "Naiintindihan ko", "Salamat", "Ayos lang", "Kyle", "Oo", "Regulus", "Ako",
   ];
 
   const logs = [];
@@ -256,8 +255,8 @@ void handleSend() {
   Serial.println("Sending to API: " + msg);
 
   HTTPClient http;
-
-  http.begin("http://192.168.1.3:5000/api/transcript");
+  // kani ilisan
+  http.begin("http://192.168.254.199:5000/api/transcript");
   http.addHeader("Content-Type", "application/json");
 
   String payload = "{\"description\":\"" + msg + "\"}";
@@ -281,7 +280,7 @@ void handleSend() {
 
 void handleStatus() {
   HTTPClient http;
-  http.begin("http://192.168.1.3:5000/api/transcript");
+  http.begin("http://192.168.254.199:5000/api/transcript");
 
   int httpCode = http.GET();
 
